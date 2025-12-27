@@ -7,7 +7,7 @@ import java.nio.file.Files;
 public class Importer {
 
     public static final File file = new File("/home/tobi/intellij_workspace/spritedesigner/character.rom");
-    
+
     public SpriteSet load() {
         
         try 

@@ -63,12 +63,12 @@ public class Main extends JFrame
     {
         super("SpriteDesigner");
 
-        final boolean doImport = true;
+        final boolean doImport = false;
         if ( doImport ) {
             spriteSet = new Importer().load();
         } else {
             spriteSet = new SpriteSet();
-            spriteSet.add( new Sprite(24,21) );
+            spriteSet.add( new Sprite(8,8) );
         }
 
         previewPanel = new PreviewPanel(spriteSet);
@@ -507,7 +507,7 @@ public class Main extends JFrame
                                 text = "not set";
                             }
                             String result = JOptionPane.showInputDialog("Enter character mapping", text );
-                            if ( result != null && result.length() > 0 )
+                            if ( result != null && !result.isEmpty() )
                             {
                                 sprite.setIndex( result.charAt(0) );
                                 updateWindowTitle();
@@ -581,7 +581,7 @@ public class Main extends JFrame
                 @Override
                 public void keyReleased(KeyEvent e)
                 {
-                    if ( e.getKeyCode() == KeyEvent.VK_SPACE  )
+                    if ( e.getKeyCode() == KeyEvent.VK_SPACE  ) /* Assign indices */
                     {
                         if ( ! spriteSet.isEmpty() ) {
                             if ( spriteSet.getSprites().get(0).hasIndex() ) {
@@ -595,11 +595,11 @@ public class Main extends JFrame
                             editorPanel.repaint();
                         }
                     }
-                    else if ( e.getKeyCode() == KeyEvent.VK_G )
+                    else if ( e.getKeyCode() == KeyEvent.VK_G ) /* TOGGLE GRID */
                     {
                         editorPanel.toggleRenderGrid();
                     }
-                    else if ( e.getKeyCode() == KeyEvent.VK_K  )
+                    else if ( e.getKeyCode() == KeyEvent.VK_K  ) /* DELETE RIGHT OF */
                     {
                         if ( ! spriteSet.isEmpty() )
                         {
@@ -611,7 +611,7 @@ public class Main extends JFrame
                             editorPanel.repaint();
                         }
                     }
-                    else if ( e.getKeyCode() == KeyEvent.VK_R )
+                    else if ( e.getKeyCode() == KeyEvent.VK_R ) /* ROTATE */
                     {
                         if ( ( e.getModifiersEx() & KeyEvent.SHIFT_DOWN_MASK) != 0 )
                         {
@@ -622,23 +622,23 @@ public class Main extends JFrame
                         previewPanel.repaint();
                         editorPanel.repaint();
                     }
-                    else if ( e.getKeyCode() == KeyEvent.VK_I )
+                    else if ( e.getKeyCode() == KeyEvent.VK_I )  /* INVERT */
                     {
                         currentSelection().invert();
                         previewPanel.repaint();
                         editorPanel.repaint();
                     }
-                    else if ( e.getKeyCode() == KeyEvent.VK_S )
+                    else if ( e.getKeyCode() == KeyEvent.VK_S ) /* CHANGE SIZE */
                     {
                         changeSpriteSize();
                     }
-                    else if ( e.getKeyCode() == KeyEvent.VK_C )
+                    else if ( e.getKeyCode() == KeyEvent.VK_C ) /* CLEAR */
                     {
                         currentSelection.clear();
                         editorPanel.setSprite( currentSelection );
                         repaint();
                     }
-                    else if ( e.getKeyCode() == KeyEvent.VK_PLUS )
+                    else if ( e.getKeyCode() == KeyEvent.VK_PLUS ) /* NEW SPRITE */
                     {
                         Sprite newGlyph = new Sprite( currentSelection.getWidth() , currentSelection.getHeight() );
                         final int currentIdx = spriteSet.indexOf( currentSelection );
@@ -647,7 +647,7 @@ public class Main extends JFrame
                         editorPanel.setSprite( newGlyph );
                         repaint();
                     }
-                    else if ( e.getKeyCode() == KeyEvent.VK_DELETE )
+                    else if ( e.getKeyCode() == KeyEvent.VK_DELETE ) /* DELETE SPRITE */
                     {
                         if ( currentSelection != null )
                         {

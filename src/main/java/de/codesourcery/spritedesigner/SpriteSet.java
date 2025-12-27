@@ -144,7 +144,7 @@ public class SpriteSet implements Serializable
     
     private String getAsAssembly(String prefix,Function<Sprite,byte[]> mapper) 
     {
-        final List<Sprite> filtered = sprites.stream().filter( Sprite::hasIndex).collect( Collectors.toList() );
+        final List<Sprite> filtered = sprites.stream().filter( Sprite::hasIndex).toList();
         final HexWriter writer = new HexWriter(16,prefix+".db ");
         for ( final Sprite sprite : filtered )
         {
@@ -168,7 +168,7 @@ public class SpriteSet implements Serializable
     
     public String getSpriteMappingAsAssembly(String prefix) 
     {
-        final List<Sprite> filtered = sprites.stream().filter( Sprite::hasIndex ).collect( Collectors.toList() );
+        final List<Sprite> filtered = sprites.stream().filter( Sprite::hasIndex ).toList();
         final boolean allHaveSameSize = allSpritesHaveSameSizeInBytes( Sprite::hasIndex );
         
         final Map<Integer,Integer> asciiToIndex = new HashMap<>();
